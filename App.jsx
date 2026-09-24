@@ -14,7 +14,7 @@ export default function App() {
         <StatusBar barStyle={"auto"}/>
           <View>
             <Header goal={GOAL}/>
-            <WaterProgress aguaBebida={3000} goal={GOAL} />
+            <WaterProgress aguaBebida={1450} goal={GOAL} />
           </View>
       </SafeAreaView>
     </SafeAreaProvider>

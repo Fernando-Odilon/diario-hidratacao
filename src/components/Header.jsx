@@ -22,7 +22,12 @@ const styles = StyleSheet.create({
         fontSize: 32,
     },
     subtitle: {
-        backgroundColor: COLORS.primary,
+        borderColor: COLORS.secondary,
+        borderStyle: 'solid',
+        borderWidth: 3,
+        fontSize: 20,
+        fontWeight: 600,
+        color: COLORS.textMain,
         borderRadius: 5,
         paddingHorizontal: 30,
         paddingVertical: 5

@@ -1,19 +1,20 @@
 import { View, Text, StyleSheet } from "react-native"
 import { useState } from "react"
+import { COLORS } from "../constants/colors";
 
 
 export function WaterProgress({aguaBebida, goal}) {
-    let porcentagem = (aguaBebida / goal) * 100;
+    let porcentagem = Math.round((aguaBebida / goal) * 100);
     return(
         <View style={styles.container}>
-            <Text>
+            <Text style={styles.title}>
                Você bebeu {aguaBebida}ml de água hoje.
             </Text>
-            <Text>
+            <Text style={styles.title}>
                 Você atingiu {Math.min(porcentagem, 100)}% da meta.
             </Text>
             <View style={styles.progressBarContainer}>
-                <View style={[styles.progressBar, {width: Math.min(porcentagem, 100)}]} />
+                <View style={[styles.progressBar, {width: porcentagem + '%'}]} />
             </View>
         </View>
     )
@@ -32,14 +33,20 @@ const styles = StyleSheet.create({
         
     },
     title: {
-        fontSize: 24
+        fontSize: 20,
+        color: COLORS.textMain,
     },
     progressBarContainer: {
         width: '90%',
         alignContent:'start',
+        borderRadius: 10,
+        borderStyle: 'dashed',
+        borderWidth: 2,
+        borderColor: COLORS.primary,
+
     },
     progressBar: {
-        backgroundColor: 'blue',
+        backgroundColor: COLORS.secondary,
         height: 40,
         borderRadius: 10,
 
