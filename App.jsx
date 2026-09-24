@@ -1,29 +1,21 @@
 import { View, Text, StyleSheet, StatusBar } from "react-native";
-import ActionButtons from "./src/components/ActionButtons";
-import Header from "./src/components/Header";
-import WaterProgress from "./src/components/WaterProgress";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { useState } from "react";
-import { COLORS } from "./src/components/constants/colors";
+import { Header } from "./src/components/Header";
+import { WaterProgress } from "./src/components/WaterProgress";
+// import { Color } from "react-native/types_generated/Libraries/Animated/AnimatedExports";
 
 
 export default function App() {
-  const GOAL = 2000; // Meta diária em ml
-  const [consumed, setConsumed] = useState(0);
-
-  const handleAddWater = (amount) => {
-
-  }
-
-  const handleReset = () => {
-
-  }
+  let GOAL = 2000
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={COLORS.backgorund} />
-          <View style={styles.content}></View>
+      <SafeAreaView>
+        <StatusBar barStyle={"auto"}/>
+          <View>
+            <Header goal={GOAL}/>
+            <WaterProgress aguaBebida={3000} goal={GOAL} />
+          </View>
       </SafeAreaView>
     </SafeAreaProvider>
 
@@ -31,4 +23,4 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({});
+
