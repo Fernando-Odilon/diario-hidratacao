@@ -6,49 +6,56 @@ import { COLORS } from "../constants/colors";
 export function WaterProgress({aguaBebida, goal}) {
     let porcentagem = Math.round((aguaBebida / goal) * 100);
     return(
-        <View style={styles.container}>
-            <Text style={styles.title}>
+        <View style={styles.card}>
+            <Text style={styles.consumedText}>
                Você bebeu {aguaBebida}ml de água hoje.
             </Text>
-            <Text style={styles.title}>
+            <Text style={styles.percentageText}>
                 Você atingiu {Math.min(porcentagem, 100)}% da meta.
             </Text>
-            <View style={styles.progressBarContainer}>
-                <View style={[styles.progressBar, {width: porcentagem + '%'}]} />
+            <View style={styles.progressBarBackground}>
+                <View style={[styles.progressBarFill, {width: `${Math.min(porcentagem, 100)}%`}]} />
             </View>
         </View>
     )
 }
 
+
 const styles = StyleSheet.create({
-    container: {
-        height: '60%',
-        marginVertical: 30,
-        width: '100%',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 10,
-        paddingVertical: 20,
-
-        
-    },
-    title: {
-        fontSize: 20,
-        color: COLORS.textMain,
-    },
-    progressBarContainer: {
-        width: '90%',
-        alignContent:'start',
-        borderRadius: 10,
-        borderStyle: 'dashed',
-        borderWidth: 2,
-        borderColor: COLORS.primary,
-
-    },
-    progressBar: {
-        backgroundColor: COLORS.secondary,
-        height: 40,
-        borderRadius: 10,
-
-    }
-})
+  card: {
+    backgroundColor: COLORS.cardBg,
+    borderRadius: 16,
+    padding: 20,
+    alignSelf: 'center',
+    width: '90%',
+    alignItems: 'center',
+    marginBottom: 24,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  consumedText: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  percentageText: {
+    fontSize: 14,
+    color: COLORS.textMuted,
+    marginBottom: 16,
+  },
+  progressBarBackground: {
+    width: '100%',
+    height: 12,
+    backgroundColor: '#E0F2FE',
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: '100%',
+    backgroundColor: COLORS.secondary,
+    borderRadius: 6,
+  },
+});

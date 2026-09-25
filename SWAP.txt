@@ -35,15 +35,26 @@ const styles = StyleSheet.create({});
 
 
 
+Estilos do Header 
 
-Código corrigido
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: COLORS.textMain,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: COLORS.textMuted,
+    marginTop: 4,
+  },
+});
 
-
-{/* Barra de progresso customizada com Flexbox */}
-      <View style={styles.progressBarBackground}>
-        <View style={[styles.progressBarFill, { width: `${percentage}%` }]} />
-      </View>
-
+Estilos do Water 
 
 const styles = StyleSheet.create({
   card: {
