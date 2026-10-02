@@ -16,6 +16,8 @@ export function WaterProgress({aguaBebida, goal}) {
             <View style={styles.progressBarBackground}>
                 <View style={[styles.progressBarFill, {width: `${Math.min(porcentagem, 100)}%`}]} />
             </View>
+    
+            <Text style={goal - aguaBebida > 0 ? styles.percentageText : styles.messageText}>{goal - aguaBebida > 0 ? `Continue bebendo água para atingir a sua meta, faltam ${goal - aguaBebida}ml` : 'Parabéns você atingiu a meta diária!'}</Text>
         </View>
     )
 }
@@ -27,23 +29,31 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 20,
     alignSelf: 'center',
-    width: '90%',
+    width: '100%',
     alignItems: 'center',
-    marginBottom: 24,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    borderBottomColor: '#e6e6e6',
+    borderStyle: 'solid',
+    borderBottomWidth: 2,
+    height: 210,
   },
   consumedText: {
-    fontSize: 36,
+    fontSize: 32,
+    textAlign: 'center',
     fontWeight: 'bold',
     color: COLORS.primary,
   },
   percentageText: {
+    marginTop: 10,
     fontSize: 14,
     color: COLORS.textMuted,
+    marginBottom: 16,
+    textAlign: 'center'
+  },
+  messageText: {
+    marginTop: 10,
+    fontSize: 14,
+    textAlign: 'center',
+    color: '#4ee72f',
     marginBottom: 16,
   },
   progressBarBackground: {
@@ -58,4 +68,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.secondary,
     borderRadius: 6,
   },
+  congratulations : {
+  marginTop: 10,
+    fontSize: 14,
+    color: '#20e029',
+    marginBottom: 16,
+}
 });

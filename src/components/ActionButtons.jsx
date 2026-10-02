@@ -5,25 +5,30 @@ import { COLORS } from "../constants/colors"
 
 export function ActionButtons({mlAdicional, funcAcrescimo, funcReset}) {
 
-    let valueBtn1 = 200
-    let valueBtn2 = 350
-    let valueBtn3 = 500
+    let valueBtn1 = 100
+    let valueBtn2 = 200
+    let valueBtn3 = 350
+    let valueBtn4 = 500
+
     return(
         <View style={styles.containerPressables}>
-            <Text>Adicionar Consumo:</Text>
-            <View>
-                <Pressable onPress={() => funcAcrescimo(valueBtn1)} style={styles.PressableAdd}>
-                    <Text>+ 200ml</Text>
+            <Text style={styles.title}>Adicionar Consumo:</Text>
+            <View style={styles.containerPressablesAdd}>
+                <Pressable onPress={() => funcAcrescimo(valueBtn1)} style={styles.pressableAdd}>
+                    <Text style={styles.buttonsText}>+ {valueBtn1}ml</Text>
                 </Pressable>
-                <Pressable onPress={() => funcAcrescimo(valueBtn2)}>
-                    <Text>+ {valueBtn2}ml</Text>
+                <Pressable onPress={() => funcAcrescimo(valueBtn2)} style={styles.pressableAdd}>
+                    <Text style={styles.buttonsText}>+ {valueBtn2}ml</Text>
                 </Pressable>
-                <Pressable onPress={() => funcAcrescimo(valueBtn3)}>
-                    <Text>+ {valueBtn3}ml</Text>
+                <Pressable onPress={() => funcAcrescimo(valueBtn3)} style={styles.pressableAdd}>
+                    <Text style={styles.buttonsText}>+ {valueBtn3}ml</Text>
                 </Pressable >
+                <Pressable onPress={() => funcAcrescimo(valueBtn4)} style={styles.pressableAdd}>
+                    <Text style={styles.buttonsText}>+ {valueBtn4}ml</Text>
+                </Pressable>
             </View>
-                <Pressable onPress={() => funcReset()}>
-                    <Text>Reiniciar dia</Text>
+                <Pressable style={styles.pressableReset} onPress={() => funcReset()}>
+                    <Text style={styles.buttonsText}>Reiniciar dia</Text>
                 </Pressable>
         </View>
     )
@@ -31,21 +36,46 @@ export function ActionButtons({mlAdicional, funcAcrescimo, funcReset}) {
 
 const styles = StyleSheet.create({
     containerPressables : {
+        marginTop: 20,
         width: '100%',
-        height: '50%',
+        height: '25%',
         gap: 10,
         justifyContent: 'center',
         alignItems: 'center',
     },
     title: {
-        color: COLORS.primary,
+        color: COLORS.textMain,
+        textAlign: 'start',
+        width: '90%'
     },
-    containerPressablesAdd: {},
+    containerPressablesAdd: {
+        flexDirection:'row', 
+        width : '100%', 
+        justifyContent: 'space-between'},
 
-    buttonsText: {},
-
-    PressableAdd: {
-        backgroundColor: 'blue'
+    buttonsText: {
+        color: COLORS.background,
+        fontSize: 15,
+        fontWeight: 600,
     },
-    PressableReset: {},
+
+    pressableAdd: {
+        cursor: 'pointer',
+        backgroundColor: COLORS.primary,
+        width: '23%',
+        height: 40,
+        borderRadius: 10,
+        justifyContent: 'center',
+        alignItems: 'center'
+
+    },
+    pressableReset: {
+        backgroundColor: '#ff5d5d',
+        width: '100%',
+        height: 40,
+        borderRadius: 5,
+        justifyContent: 'center',
+        alignItems: 'center',
+
+    },
 })
